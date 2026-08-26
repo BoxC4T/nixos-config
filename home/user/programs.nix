@@ -11,6 +11,13 @@
   };
 
   home.packages = with pkgs; [
+    go
+    bluebubbles
+    udisks2
+    unzip
+    deploy-rs
+    zed-editor
+    ripgrep
     gh-markdown-preview
     gh
     lazygit
@@ -25,9 +32,10 @@
     hyprpicker
     hyprshot
     krita
-    nur.repos.Ev357.helium
+    nur.repos.trev.helium
     github-desktop
     pkgs-unstable.freecad
     pkgs-unstable.feishin
+    xschem
   ];
 }

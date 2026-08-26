@@ -34,6 +34,7 @@
         modules = [
           ./system/configuration.nix
           nixos-hardware.nixosModules.framework-16-7040-amd
+          {nixpkgs.overlays = [inputs.nur.overlays.default];}
         ];
         specialArgs = {
           inherit pkgs-unstable;
