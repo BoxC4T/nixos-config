@@ -11,8 +11,9 @@
   };
 
   home.packages = with pkgs; [
-    go
-    bluebubbles
+    legcord
+    pkgs-unstable.rstudio
+    nur.repos.souheab.open-pencil
     udisks2
     unzip
     deploy-rs

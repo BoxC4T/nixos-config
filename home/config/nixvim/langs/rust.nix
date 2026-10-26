@@ -7,9 +7,11 @@
     };
 
     lsp.servers = {
-      rust_analyzer.enable = true;
+      rust_analyzer = {
+        installCargo = false;
+        installRustc = false;
+        enable = true;
+      };
     };
-
-    
   };
 }
