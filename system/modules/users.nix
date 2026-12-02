@@ -2,7 +2,7 @@
   programs.zsh.enable = true;
   users.users.cat = {
     isNormalUser = true;
-    shell = pkgs.nushell;
+    shell = pkgs.zsh;
     extraGroups = [
       "wheel"
       "networkmanager"

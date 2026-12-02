@@ -1,8 +1,8 @@
 {...}: {
   imports = [
-    ./shell.nix
+    #./shell.nix
     ./programs.nix
-    ./git.nix
+    #./git.nix
     #./git.nix
   ];
 }

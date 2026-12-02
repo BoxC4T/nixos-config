@@ -1,5 +1,4 @@
 finishing config
-  nvim (probly good fn)
   hyprlock
   walker
   

@@ -1,10 +1,9 @@
 {...}: {
   imports = [
-    ./nixvim
     ./hypr
     ./ashell
     ./wpaperd
-    ./ghostty
+    #./ghostty
     ./yazi
     ./walker
   ];

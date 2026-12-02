@@ -12,24 +12,21 @@
 
   home.packages = with pkgs; [
     legcord
-    pkgs-unstable.rstudio
-    nur.repos.souheab.open-pencil
+    #pkgs-unstable.rstudio
+    #nur.repos.souheab.open-pencil
     udisks2
-    unzip
     deploy-rs
-    zed-editor
-    ripgrep
     gh-markdown-preview
     gh
     lazygit
-    brightnessctl
-    power-profiles-daemon
-    pulseaudioFull
-    pavucontrol
+    #brightnessctl
+    #power-profiles-daemon
+    #pulseaudioFull
+    #pavucontrol
     networkmanagerapplet
     obsidian
     equicord
-    blueman
+    #blueman
     hyprpicker
     hyprshot
     krita

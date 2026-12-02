@@ -8,7 +8,7 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nur.url = "github:nix-community/nur";
 
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    terminal-config.url = "git+https://codeberg.org/BoxC4T/terminal-config";
 
     vicinae.url = "github:vicinaehq/vicinae";
 
@@ -21,6 +21,7 @@
     nixpkgs-unstable,
     home-manager,
     nixos-hardware,
+    terminal-config,
     nur,
     ...
   } @ inputs: let
@@ -28,29 +29,29 @@
     pkgs = nixpkgs.legacyPackages.${system};
     pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
   in {
-    nixosConfigurations = {
-      main-config = nixpkgs.lib.nixosSystem {
-        inherit system;
-        modules = [
-          ./system/configuration.nix
-          nixos-hardware.nixosModules.framework-16-7040-amd
-          {nixpkgs.overlays = [inputs.nur.overlays.default];}
-        ];
-        specialArgs = {
-          inherit pkgs-unstable;
-        };
+    nixosConfigurations.NixWork = nixpkgs.lib.nixosSystem {
+      inherit system;
+      modules = [
+        ./system/configuration.nix
+        nixos-hardware.nixosModules.framework-16-7040-amd
+        {nixpkgs.overlays = [inputs.nur.overlays.default];}
+      ];
+      specialArgs = {
+        inherit pkgs-unstable;
       };
     };
-    homeConfigurations = {
-      home-config = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          ./home
-          {nixpkgs.overlays = [inputs.nur.overlays.default];}
-        ];
-        extraSpecialArgs = {
-          inherit pkgs-unstable inputs;
-        };
+    homeConfigurations.cat = home-manager.lib.homeManagerConfiguration {
+      inherit pkgs;
+      modules = [
+        ./home
+        {
+          imports = [terminal-config.homeManagerModules.default];
+          terminal.nhFlake = "/home/cat/nixos-config/";
+        }
+        {nixpkgs.overlays = [inputs.nur.overlays.default];}
+      ];
+      extraSpecialArgs = {
+        inherit pkgs-unstable inputs;
       };
     };
   };
